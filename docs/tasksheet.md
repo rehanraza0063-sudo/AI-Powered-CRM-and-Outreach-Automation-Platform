@@ -37,11 +37,11 @@ Every new intern starts with at least one **Size S** warm-up task to guarantee a
 | **FE-18** | Enrichment history panel | S | `src/pages/EnrichmentQueue/History.jsx` | FE-16 |
 | **FE-19** | Verify Email button and status chips | S | `src/components/verification/` | FE-04 |
 | **FE-20** | Credit usage meter widget | S | `src/components/credits/` | FE-04 |
-| **FE-21** | Campaign Manager: audience review list | M | `src/pages/CampaignManager/Audience.jsx` | FE-09 |
-| **FE-22** | Draft review and edit screen | L | `src/pages/CampaignManager/DraftEditor.jsx` | FE-21 |
-| **FE-23** | Approval screen with final checklist summary | M | `src/pages/CampaignManager/Approval.jsx` | FE-22 |
-| **FE-24** | Send, schedule and pause controls | S | `src/pages/CampaignManager/Controls.jsx` | FE-23 |
-| **FE-25** | Campaign outcomes (delivered, replied, bounced) | M | `src/pages/CampaignManager/Outcomes.jsx` | FE-21 |
+| **FE-21** | ~~Campaign Manager: audience review list~~ *(DEPRECATED — Standalone Outreach Cut)* | M | `src/pages/CampaignManager/Audience.jsx` | FE-09 |
+| **FE-22** | ~~Draft review and edit screen~~ *(Completed — PR #26)* | L | `src/pages/CampaignManager/DraftEditor.jsx` | FE-21 |
+| **FE-23** | ~~Approval screen with final checklist summary~~ *(DEPRECATED — Standalone Outreach Cut)* | M | `src/pages/CampaignManager/Approval.jsx` | FE-22 |
+| **FE-24** | ~~Send, schedule and pause controls~~ *(DEPRECATED — Standalone Outreach Cut)* | S | `src/pages/CampaignManager/Controls.jsx` | FE-23 |
+| **FE-25** | ~~Campaign outcomes (delivered, replied, bounced)~~ *(DEPRECATED — Standalone Outreach Cut)* | M | `src/pages/CampaignManager/Outcomes.jsx` | FE-21 |
 | **FE-26** | Suppression Management page | M | `src/pages/Suppression/` | FE-04 |
 | **FE-27** | System Health dashboard | L | `src/pages/SystemHealth/` | FE-04 |
 | **FE-28** | Error Center page (retry state, owner, replay) | L | `src/pages/ErrorCenter/` | FE-04 |
@@ -52,6 +52,16 @@ Every new intern starts with at least one **Size S** warm-up task to guarantee a
 | **FE-33** | Component tests (Vitest + Testing Library) | M | `src/**/__tests__/` | page done |
 | **FE-34** | Cloudflare Pages build config | S | `frontend/public/_redirects` | FE-01 |
 | **FE-35** | Frontend user guide with screenshots | S | `docs/frontend-guide.md` | all pages |
+| **FE-36** | Prominent Apply URL & Quick-Claim Action on Job Leads Table *(Completed — PR #28)* | S | `src/pages/LeadPipeline/LeadTable.jsx`, `LeadDetailDrawer.jsx` | FE-09, FE-11, BE-17 |
+| **FE-37** | Admin Team-Member Search & Lead Assignment Modal | M | `src/pages/LeadPipeline/AssignLeadModal.jsx`, `LeadTable.jsx`, `api/leads.js` | FE-08, FE-09, BE-63 |
+| **FE-38** | Dedicated Hackathons Page (Location & Event Dates) *(Completed — PR #28)* | M | `src/pages/Hackathons/index.jsx`, `App.jsx`, `Sidebar.jsx` | FE-03, FE-04, BE-61 |
+| **FE-39** | Dedicated HR Contacts Directory Page *(Completed — PR #28)* | M | `src/pages/HRContacts/index.jsx`, `api/contacts.js`, `App.jsx`, `Sidebar.jsx` | FE-03, FE-04, BE-62 |
+| **FE-40** | Built-In Contact Enrichment Panel inside My Leads *(Completed — PR #28)* | M | `src/pages/MyLeads/index.jsx`, `EnrichContactPanel.jsx` | FE-14, FE-17, BE-39 |
+| **FE-41** | Admin API Keys & Scraper Army Management UI *(Completed — PR #28)* | M | `src/pages/Admin/Settings.jsx`, `Sources.jsx`, `App.jsx` | FE-08, FE-31, BE-66 |
+| **FE-42** | HR Contacts CSV Export & Bulk Copy Emails | S | `src/pages/HRContacts/ExportContactsBar.jsx` | FE-39 |
+| **FE-43** | Near-Duplicate Lead Comparison Modal | M | `src/pages/LeadPipeline/DuplicateCompareModal.jsx` | FE-11, BE-18 |
+| **FE-44** | Scraper Live Execution Logs & History Drawer | M | `src/pages/Admin/ScraperLogsDrawer.jsx` | FE-29, FE-31 |
+| **FE-45** | Global Quick-Search Command Palette (`Ctrl+K`) *(Completed — PR #28)* | M | `src/components/common/CommandPalette.jsx` | FE-03 |
 
 ---
 
@@ -86,10 +96,10 @@ Every new intern starts with at least one **Size S** warm-up task to guarantee a
 | **BE-25** | Scraper: Internshala | M | `automation/scrapers/sources/internshala.py` |
 | **BE-26** | Scraper: Naukri | M | `automation/scrapers/sources/naukri.py` |
 | **BE-27** | Scraper: Apna | M | `automation/scrapers/sources/apna.py` |
-| **BE-28** | Scraper: WorkIndia | M | `automation/scrapers/sources/workindia.py` |
+| **BE-28** | Campaign CRUD API (assigned to Manoj) | M | `backend/app/api/v1/campaigns.py`, `backend/app/repositories/campaigns_repo.py`, `backend/tests/test_campaigns.py` |
 | **BE-29** | Scraper: Shine | M | `automation/scrapers/sources/shine.py` |
 | **BE-30** | Scraper: Hackathons | M | `automation/scrapers/sources/hackathons.py` |
-| **BE-31** | Scraper: College & TPO directories | M | `automation/scrapers/sources/college_tpo.py` |
+| **BE-31** | ~~Scraper: College & TPO directories~~ *(CANCELLED — Out of Scope)* | M | `automation/scrapers/sources/college_tpo.py` |
 | **BE-32** | Scraper: Startup portals | M | `automation/scrapers/sources/startups.py` |
 | **BE-33** | n8n daily discovery workflow | M | `automation/n8n/workflows/daily_discovery.json` |
 | **BE-34** | Playwright concurrency limit & run window | S | `automation/scrapers/runner.py` |
@@ -104,10 +114,10 @@ Every new intern starts with at least one **Size S** warm-up task to guarantee a
 | **BE-43** | Score bands & eligibility gate (80+ rule) | S | `backend/app/services/eligibility.py` |
 | **BE-44** | Draft endpoints (call AI package, store draft) | M | `backend/app/api/v1/campaigns.py` |
 | **BE-45** | Approval endpoints (lock recipient & body hash)| M | `backend/app/api/v1/approvals.py` |
-| **BE-46** | Final send checks: suppression, idempotency | L | `backend/app/services/dispatch_service.py` |
-| **BE-47** | Email provider integration (Resend / SendGrid) | M | `backend/app/integrations/email_provider.py` |
-| **BE-48** | Provider callback webhook with HMAC check | M | `backend/app/api/v1/callbacks.py` |
-| **BE-49** | Suppression & unsubscribe endpoints | M | `backend/app/api/v1/suppression.py` |
+| **BE-46** | Final send checks: suppression, idempotency *(Completed — PR #26)* | L | `backend/app/services/dispatch_service.py` |
+| **BE-47** | Email provider integration (Resend / SendGrid) *(Completed — PR #26)* | M | `backend/app/integrations/email_provider.py` |
+| **BE-48** | Provider callback webhook with HMAC check *(Completed — PR #26)* | M | `backend/app/api/v1/callbacks.py` |
+| **BE-49** | Suppression & unsubscribe endpoints *(Completed — PR #26)* | M | `backend/app/api/v1/suppression.py` |
 | **BE-50** | Follow-up rules: cancel on reply/bounce/pause | M | `backend/app/services/followup_service.py` |
 | **BE-51** | n8n workflows: enrichment, verification, dispatch | M | `automation/n8n/workflows/` |
 | **BE-52** | Error webhook & automation errors storage | M | `backend/app/api/v1/guardrails.py` |
@@ -118,7 +128,37 @@ Every new intern starts with at least one **Size S** warm-up task to guarantee a
 | **BE-57** | Neon backup and export script | S | `infra/backup/backup.sh` |
 | **BE-58** | Security review: rate limits, secrets, logging | M | `docs/security-review.md` |
 | **BE-59** | Postman collection & API guide | S | `docs/backend-guide.md` |
-| **BE-60** | Oracle VM setup guide & Caddy config | M | `infra/oracle-vm-setup.md` |
+| **BE-60** | Oracle VM setup guide & Caddy config *(Completed — PR #28)* | M | `infra/oracle-vm-setup.md` |
+| **BE-61** | Hackathon Location & Event Date Schema + API Support *(Completed — PR #28)* | M | `database/migrations/009_hackathon_fields.sql`, `leads_repo.py`, `leads.py` |
+| **BE-62** | HR Contacts Directory API (`GET /contacts`) *(Completed — PR #28)* | M | `backend/app/api/v1/contacts.py`, `contacts_repo.py`, `main.py` |
+| **BE-63** | Admin Team-Member Search & Lead Assignment Endpoint *(Completed — PR #28)* | M | `backend/app/api/v1/leads.py`, `backend/app/api/v1/users.py` |
+| **BE-64** | Scraper: WorkIndia | M | `automation/scrapers/sources/workindia.py`, `registry.py` |
+| **BE-65** | Scraper Army Scaling & Concurrent Worker Pool (50–60+ Sources) | L | `automation/scrapers/runner.py`, `backend/app/core/config.py` |
+| **BE-66** | Admin API Key Management & RBAC-Protected Settings Endpoint | M | `backend/app/api/v1/admin_settings.py`, `backend/app/main.py` |
+| **BE-67** | Scraper: Wellfound | S | `automation/scrapers/sources/wellfound.py` |
+| **BE-68** | Scraper: Cutshort | S | `automation/scrapers/sources/cutshort.py` |
+| **BE-69** | Scraper: Hirist | S | `automation/scrapers/sources/hirist.py` |
+| **BE-70** | Scraper: Instahyre | S | `automation/scrapers/sources/instahyre.py` |
+| **BE-71** | Scraper: Foundit | S | `automation/scrapers/sources/foundit.py` |
+| **BE-72** | Scraper: TimesJobs | S | `automation/scrapers/sources/timesjobs.py` |
+| **BE-73** | Scraper: Freshersworld | S | `automation/scrapers/sources/freshersworld.py` |
+| **BE-74** | Scraper: Indeed India Public Listings | S | `automation/scrapers/sources/indeed_in.py` |
+| **BE-75** | Scraper: Glassdoor India Public Listings | S | `automation/scrapers/sources/glassdoor_in.py` |
+| **BE-76** | Scraper: Unstop Jobs & Internships | S | `automation/scrapers/sources/unstop_jobs.py` |
+| **BE-77** | Scraper: Devpost Hackathons | S | `automation/scrapers/sources/devpost.py` |
+| **BE-78** | Scraper: HackerEarth Challenges | S | `automation/scrapers/sources/hackerearth.py` |
+| **BE-79** | Scraper: Remotive Remote Jobs | S | `automation/scrapers/sources/remotive.py` |
+| **BE-80** | Scraper: We Work Remotely | S | `automation/scrapers/sources/weworkremotely.py` |
+| **BE-81** | Scraper: RemoteOK | S | `automation/scrapers/sources/remoteok.py` |
+| **BE-82** | Scraper: YC Work at a Startup | S | `automation/scrapers/sources/yc_jobs.py` |
+| **BE-83** | Scraper: Turing Public Jobs | S | `automation/scrapers/sources/turing.py` |
+| **BE-84** | Scraper: Cuvette Tech Internships | S | `automation/scrapers/sources/cuvette.py` |
+| **BE-85** | Scraper: Prosple India | S | `automation/scrapers/sources/prosple.py` |
+| **BE-86** | Scraper: Glassdoor Startups / Crunchbase Public Feed | S | `automation/scrapers/sources/startup_feed.py` |
+| **BE-87** | Scraper: Devfolio Hackathons | S | `automation/scrapers/sources/devfolio.py` |
+| **BE-88** | Scraper: MLH Hackathons | S | `automation/scrapers/sources/mlh.py` |
+| **BE-89** | Scraper: Kaggle Competitions | S | `automation/scrapers/sources/kaggle_comp.py` |
+| **BE-90** | Scraper: GitHub Jobs / Hiring Repos | S | `automation/scrapers/sources/github_hiring.py` |
 
 ---
 
@@ -148,3 +188,6 @@ Every new intern starts with at least one **Size S** warm-up task to guarantee a
 | **AI-20** | Token and cost tracking, hash cache | S | `ai/usage.py` |
 | **AI-21** | Prompt catalog documentation | S | `docs/ai-guide.md` |
 | **AI-22** | Evaluation in CI quality gate | M | `ai/evals/ci_eval.py` |
+| **AI-23** | Hackathon Date & Location Extractor | M | `ai/extraction/hackathon_parser.py`, `ai/evals/test_hackathon_parser.py` |
+| **AI-24** | Tech Stack & Role Skill Tag Extractor | M | `ai/extraction/skill_extractor.py`, `ai/evals/test_skill_extractor.py` |
+| **AI-25** | HR Contact Seniority & Department Classifier | M | `ai/extraction/contact_classifier.py`, `ai/evals/test_contact_classifier.py` |

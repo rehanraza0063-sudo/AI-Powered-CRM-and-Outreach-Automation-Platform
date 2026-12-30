@@ -165,6 +165,7 @@ paths:
           required: true
           schema:
             type: string
+            format: uuid
       requestBody:
         content:
           application/json:
@@ -277,21 +278,83 @@ paths:
               properties:
                 opportunity_id:
                   type: string
+                  format: uuid
                 recipient_contact_method_id:
                   type: string
+                  format: uuid
                 tone:
                   type: string
                   enum: [hr, tpo, startup_founder]
                   default: hr
       responses:
         '200':
-          description: Generated draft
+          description: Generated and persisted draft
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DraftResponse'
+                $ref: '#/components/schemas/PersistedDraftResponse'
         '409':
           description: Lead is not eligible (score < 80 or suppressed).
+
+  /drafts/{draft_id}:
+    get:
+      summary: Retrieve a persisted AI draft
+      security:
+        - BearerAuth: []
+      operationId: getDraft
+      parameters:
+        - name: draft_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Persisted draft and any saved human edits
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersistedDraftResponse'
+        '404':
+          description: Draft not found
+    patch:
+      summary: Save human edits to a persisted draft
+      security:
+        - BearerAuth: []
+      operationId: updateDraft
+      parameters:
+        - name: draft_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [subject, body]
+              properties:
+                subject:
+                  type: string
+                  minLength: 1
+                  maxLength: 80
+                body:
+                  type: string
+                  minLength: 1
+      responses:
+        '200':
+          description: Updated persisted draft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersistedDraftResponse'
+        '404':
+          description: Draft not found
 
   /approvals:
     post:
@@ -313,6 +376,7 @@ paths:
                   type: boolean
                 edited_subject:
                   type: string
+                  maxLength: 80
                 edited_body:
                   type: string
       responses:
@@ -322,6 +386,10 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApprovalResponse'
+        '404':
+          description: Draft or email recipient not found
+        '422':
+          description: Draft subject or body is empty
 
   /dispatch/send:
     post:
@@ -341,14 +409,55 @@ paths:
                   type: string
                 idempotency_key:
                   type: string
+                  minLength: 1
+                  maxLength: 128
       responses:
         '200':
+          description: Message accepted by the provider or previously reconciled
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/SendResponse'
-        '400':
-          description: Pre-send validation failed (suppression, unverified, limits exceeded).
+        '409':
+          description: Pre-send validation failed or provider delivery is pending/unknown
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, code, message]
+                properties:
+                  status:
+                    type: integer
+                  code:
+                    type: string
+                  message:
+                    type: string
+                  message_id:
+                    type: string
+                  dispatch_status:
+                    type: string
+                    enum: [queued, unknown]
+        '502':
+          description: Provider rejected the request or returned an ambiguous error
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, code, message_id, dispatch_status, message]
+                properties:
+                  status:
+                    type: integer
+                  code:
+                    type: string
+                  message_id:
+                    type: string
+                  dispatch_status:
+                    type: string
+                    enum: [failed, unknown]
+                  message:
+                    type: string
+        '503':
+          description: Required email provider configuration is missing
 
   /suppression:
     get:
@@ -701,13 +810,57 @@ components:
         confidence_note:
           type: string
 
+    PersistedDraftResponse:
+      type: object
+      required: [draft_id, model, prompt_version, input_refs, ai_output, status]
+      properties:
+        draft_id:
+          type: string
+          format: uuid
+        campaign_id:
+          type: string
+          format: uuid
+        opportunity_id:
+          type: string
+          format: uuid
+        recipient_contact_method_id:
+          type: string
+          format: uuid
+        model:
+          type: string
+        prompt_version:
+          type: string
+        input_refs:
+          type: object
+        ai_output:
+          $ref: '#/components/schemas/AIDraftOutput'
+        edited_subject:
+          type: string
+          nullable: true
+        edited_body:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [generated, needs_review, approved, rejected, sent]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
     ApprovalResponse:
       type: object
-      required: [approval_id, content_hash, approved_at]
+      required: [approval_id, draft_id, content_hash, approved_by, approved_at]
       properties:
         approval_id:
           type: string
+        draft_id:
+          type: string
         content_hash:
+          type: string
+        approved_by:
           type: string
         approved_at:
           type: string
@@ -715,7 +868,7 @@ components:
 
     SendResponse:
       type: object
-      required: [message_id, provider, status, sent_at]
+      required: [message_id, provider, status]
       properties:
         message_id:
           type: string
@@ -723,9 +876,14 @@ components:
           type: string
         status:
           type: string
+          enum: [sent, failed]
         sent_at:
           type: string
           format: date-time
+        sandbox:
+          type: boolean
+        reconciled:
+          type: boolean
 
     SuppressionEntry:
       type: object

@@ -12,6 +12,21 @@ from psycopg.types.json import Jsonb
 from backend.app.core.db import get_conn
 
 
+SORT_COLUMNS = {
+    "discovered_at": "o.discovered_at",
+    "score": "COALESCE(dqs.score, 0)",
+    "experience_min": "o.experience_min",
+    "experience_max": "o.experience_max",
+    "organization_name": "org.name",
+    "title": "o.title",
+}
+
+SORT_ORDERS = {
+    "asc": "ASC",
+    "desc": "DESC",
+}
+
+
 def list_leads(
     filters: Optional[Dict[str, Any]] = None,
     page: int = 1,
@@ -35,8 +50,12 @@ def list_leads(
     page = max(1, page)
     page_size = max(1, min(page_size, 100))
     offset = (page - 1) * page_size
-
+    sort_by = filters.get("sort_by", "discovered_at")
+    sort_order = filters.get("sort_order", "desc")
+    sort_column = SORT_COLUMNS.get(sort_by, "o.discovered_at")
+    sort_direction = SORT_ORDERS.get(sort_order, "DESC")
     source = filters.get("source", filters.get("source_id"))
+    opportunity_type = filters.get("opportunity_type")
     status = filters.get("status")
     band = filters.get("score_band", filters.get("band"))
     experience_min = filters.get("experience_min")
@@ -52,6 +71,7 @@ def list_leads(
 
     where_params = (
         source, source,
+        opportunity_type, opportunity_type,
         status, status,
         band, band,
         experience_min, experience_min,
@@ -60,7 +80,7 @@ def list_leads(
         search_pattern, search_pattern, search_pattern,
     )
 
-    query = """
+    query = f"""
         SELECT
             o.id,
             org.name AS organization_name,
@@ -72,6 +92,10 @@ def list_leads(
             o.experience_max,
             o.salary_text,
             o.location,
+            o.event_location,
+            o.event_start_date,
+            o.event_end_date,
+            o.registration_deadline,
             o.status,
             COALESCE(dqs.score, 0) AS score,
             COALESCE(dqs.band, 'low') AS score_band,
@@ -95,6 +119,7 @@ def list_leads(
         ) AS dqs ON TRUE
         WHERE
             (%s::varchar IS NULL OR o.source_id = %s)
+            AND (%s::varchar IS NULL OR o.type = %s)
             AND (%s::varchar IS NULL OR o.status = %s)
             AND (%s::varchar IS NULL OR dqs.band = %s)
             AND (%s::integer IS NULL OR o.experience_max >= %s)
@@ -105,7 +130,7 @@ def list_leads(
                 OR o.title ILIKE %s
                 OR org.name ILIKE %s
             )
-        ORDER BY o.discovered_at DESC, o.id ASC
+        ORDER BY {sort_column} {sort_direction}, o.id ASC
         LIMIT %s OFFSET %s
     """
 
@@ -123,6 +148,7 @@ def list_leads(
         ) AS dqs ON TRUE
         WHERE
             (%s::varchar IS NULL OR o.source_id = %s)
+            AND (%s::varchar IS NULL OR o.type = %s)
             AND (%s::varchar IS NULL OR o.status = %s)
             AND (%s::varchar IS NULL OR dqs.band = %s)
             AND (%s::integer IS NULL OR o.experience_max >= %s)
@@ -205,6 +231,10 @@ def get_lead_by_id(lead_id: str) -> Optional[Dict[str, Any]]:
             o.experience_max,
             o.salary_text,
             o.location,
+            o.event_location,
+            o.event_start_date,
+            o.event_end_date,
+            o.registration_deadline,
             o.status,
             o.assigned_to,
             COALESCE(dqs.score, 0) AS score,
@@ -300,6 +330,10 @@ def upsert_lead(record: Dict[str, Any]) -> Dict[str, Any]:
             experience_max,
             salary_text,
             location,
+            event_location,
+            event_start_date,
+            event_end_date,
+            registration_deadline,
             source_id,
             source_url,
             source_identifier,
@@ -311,7 +345,8 @@ def upsert_lead(record: Dict[str, Any]) -> Dict[str, Any]:
         )
         VALUES (
             %s, %s, %s, %s, %s, %s, %s, %s,
-            %s, %s, %s, %s, %s, %s, %s, %s
+            %s, %s, %s, %s, %s, %s, %s, %s,
+            %s, %s, %s, %s
         )
         ON CONFLICT (source_id, source_identifier)
         DO UPDATE SET
@@ -323,6 +358,10 @@ def upsert_lead(record: Dict[str, Any]) -> Dict[str, Any]:
             experience_max = EXCLUDED.experience_max,
             salary_text = EXCLUDED.salary_text,
             location = EXCLUDED.location,
+            event_location = EXCLUDED.event_location,
+            event_start_date = EXCLUDED.event_start_date,
+            event_end_date = EXCLUDED.event_end_date,
+            registration_deadline = EXCLUDED.registration_deadline,
             source_url = EXCLUDED.source_url,
             published_at = EXCLUDED.published_at,
             extraction_details = EXCLUDED.extraction_details,
@@ -340,6 +379,10 @@ def upsert_lead(record: Dict[str, Any]) -> Dict[str, Any]:
         record.get("experience_max"),
         record.get("salary_text"),
         record.get("location"),
+        record.get("event_location"),
+        record.get("event_start_date"),
+        record.get("event_end_date"),
+        record.get("registration_deadline"),
         record["source_id"],
         record["source_url"],
         record["source_identifier"],

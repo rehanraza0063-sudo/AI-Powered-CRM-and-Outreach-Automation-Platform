@@ -1,7 +1,7 @@
 # Remaining Tasks Master Sheet (For Interns & Captain)
 
 > **AI-Powered Lead Intelligence, CRM & Outreach Automation Platform**  
-> *Filtered task sheet containing **only the remaining 80 tasks** ready to be assigned to interns. Each ticket includes exact file targets, step-by-step instructions, out-of-scope boundaries, and reviewer acceptance criteria.*
+> *Filtered task sheet containing **123 tracked tickets** (102 active remaining tasks + 15 completed in PR #26/#28 + 6 deprecated/out-of-scope) ready to be assigned to interns. Each ticket includes exact file targets, step-by-step instructions, out-of-scope boundaries, and reviewer acceptance criteria.*
 
 ---
 
@@ -24,7 +24,7 @@
 
 ### FE-09. Lead Pipeline Table
 - **Domain**: Frontend
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `frontend/src/pages/LeadPipeline/LeadTable.jsx`, `frontend/src/api/leads.js`
 - **Label**: `frontend`
 - **Size**: L (Large ~1 week)
@@ -40,16 +40,16 @@
 - Do not build filter dropdowns (covered in `FE-10`), detail drawer content (`FE-11`), or Kanban toggle (`FE-12`).
 
 #### Acceptance Criteria
-- [ ] Loads and pages smoothly against mock leads.
-- [ ] Clicking column header triggers ascending/descending sort.
-- [ ] Clicking a row triggers `onSelect(leadId)`.
-- [ ] Table scrolls horizontally on mobile/tablet without breaking the viewport layout.
+- [x] Loads and pages smoothly against mock leads.
+- [x] Clicking column header triggers ascending/descending sort.
+- [x] Clicking a row triggers `onSelect(leadId)`.
+- [x] Table scrolls horizontally on mobile/tablet without breaking the viewport layout.
 
 ---
 
 ### FE-10. Filters and Search Controls
 - **Domain**: Frontend
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `frontend/src/pages/LeadPipeline/LeadFilters.jsx`, `frontend/src/store/filters.js`
 - **Label**: `frontend`
 - **Size**: M (Medium ~2-3 days)
@@ -65,15 +65,15 @@
 - No saving custom filter presets to localStorage/database.
 
 #### Acceptance Criteria
-- [ ] Typing in search waits 300ms before triggering filter refresh.
-- [ ] Reloading the browser page preserves the exact URL filter query parameters.
-- [ ] Clear All button resets all controls back to default state.
+- [x] Typing in search waits 300ms before triggering filter refresh.
+- [x] Reloading the browser page preserves the exact URL filter query parameters.
+- [x] Clear All button resets all controls back to default state.
 
 ---
 
 ### FE-11. Lead Detail Drawer
 - **Domain**: Frontend
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `frontend/src/pages/LeadPipeline/LeadDetailDrawer.jsx`
 - **Label**: `frontend`
 - **Size**: M (Medium ~2-3 days)
@@ -91,9 +91,9 @@
 - No editing of lead details or contacting recipients from this drawer.
 
 #### Acceptance Criteria
-- [ ] Opens smoothly when a table row is clicked; closes on Escape key or close button.
-- [ ] Missing optional fields render a dash (`—`), never `undefined` or `null`.
-- [ ] Outbound source URL opens safely in a new tab (`target="_blank" rel="noreferrer"`).
+- [x] Opens smoothly when a table row is clicked; closes on Escape key or close button.
+- [x] Missing optional fields render a dash (`—`), never `undefined` or `null`.
+- [x] Outbound source URL opens safely in a new tab (`target="_blank" rel="noreferrer"`).
 
 ---
 
@@ -228,7 +228,7 @@
 
 ### FE-20. Credit Usage Meter Widget
 - **Domain**: Frontend
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `frontend/src/components/credits/CreditMeter.jsx`
 - **Label**: `frontend`
 - **Size**: S (Small ~1 day)
@@ -241,14 +241,14 @@
 - Color shifts: Normal (Blue/Green) < 80%, Warning (Amber) >= 80%, Danger (Red) at 100%.
 
 #### Acceptance Criteria
-- [ ] Handles zero budget gracefully without division by zero (`NaN%`).
-- [ ] ARIA progressbar attributes included for screen readers.
+- [x] Handles zero budget gracefully without division by zero (`NaN%`).
+- [x] ARIA progressbar attributes included for screen readers.
 
 ---
 
 ### FE-21. Campaign Audience Review List
 - **Domain**: Frontend
-- **Assigned to**: TBD
+- **Assigned to**: DEPRECATED / OUT OF SCOPE (Removed per management walkthrough)
 - **Files**: `frontend/src/pages/CampaignManager/Audience.jsx`
 - **Label**: `frontend`
 - **Size**: M (Medium ~2-3 days)
@@ -269,7 +269,7 @@
 
 ### FE-22. AI Draft Review & Editor Screen
 - **Domain**: Frontend
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified (PR #26)
 - **Files**: `frontend/src/pages/CampaignManager/DraftEditor.jsx`
 - **Label**: `frontend`
 - **Size**: L (Large ~1 week)
@@ -290,7 +290,7 @@
 
 ### FE-23. Campaign Approval Screen
 - **Domain**: Frontend
-- **Assigned to**: TBD
+- **Assigned to**: DEPRECATED / OUT OF SCOPE (Removed per management walkthrough)
 - **Files**: `frontend/src/pages/CampaignManager/Approval.jsx`
 - **Label**: `frontend`
 - **Size**: M (Medium ~2-3 days)
@@ -312,7 +312,7 @@
 
 ### FE-24. Dispatch Send, Schedule & Pause Controls
 - **Domain**: Frontend
-- **Assigned to**: TBD
+- **Assigned to**: DEPRECATED / OUT OF SCOPE (Removed per management walkthrough)
 - **Files**: `frontend/src/pages/CampaignManager/Controls.jsx`
 - **Label**: `frontend`
 - **Size**: S (Small ~1 day)
@@ -332,7 +332,7 @@
 
 ### FE-25. Campaign Outcomes Dashboard
 - **Domain**: Frontend
-- **Assigned to**: TBD
+- **Assigned to**: DEPRECATED / OUT OF SCOPE (Removed per management walkthrough)
 - **Files**: `frontend/src/pages/CampaignManager/Outcomes.jsx`
 - **Label**: `frontend`
 - **Size**: M (Medium ~2-3 days)
@@ -518,13 +518,223 @@
 
 ---
 
+### FE-36. Prominent Apply URL & Quick-Claim Action on Job Leads Table
+- **Domain**: Frontend
+- **Assigned to**: Completed & Verified (PR #28)
+- **Files**: `frontend/src/pages/LeadPipeline/LeadTable.jsx`, `frontend/src/pages/LeadPipeline/LeadDetailDrawer.jsx`
+- **Label**: `frontend`
+- **Size**: S (Small ~1 day)
+- **Needs**: `FE-09`, `FE-11`, `BE-17`
+
+#### What to build
+- Add a direct, prominent **"Apply ↗"** button/link column in `LeadTable.jsx` opening `source_url` in a new tab (`target="_blank" rel="noreferrer"`).
+- Add a **"Claim"** action button directly on each unclaimed row in `LeadTable.jsx` that calls `POST /leads/{id}/claim` and updates row state without a full page reload.
+- Show a `"Claimed"` badge or disable the button if `assigned_to` is already set.
+
+#### Out of Scope
+- Do not implement Admin team-member search assignment (covered in `FE-37`).
+
+#### Acceptance Criteria
+- [ ] Clicking **"Apply ↗"** opens the external job posting safely in a new tab.
+- [ ] Clicking **"Claim"** on an unclaimed lead assigns it to the current user and updates the UI immediately.
+
+---
+
+### FE-37. Admin Team-Member Search & Lead Assignment Modal
+- **Domain**: Frontend
+- **Assigned to**: TBD
+- **Files**: `frontend/src/pages/LeadPipeline/AssignLeadModal.jsx`, `frontend/src/pages/LeadPipeline/LeadTable.jsx`, `frontend/src/api/leads.js`
+- **Label**: `frontend`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `FE-08`, `FE-09`, `BE-63`
+
+#### What to build
+- Render an **"Assign"** button on lead rows visible **only** to `admin` role (`roles.js` guard).
+- Clicking **"Assign"** opens `AssignLeadModal.jsx` with a searchable dropdown of active team members fetched from `GET /users?search=...`.
+- Selecting a team member and confirming calls `POST /leads/{id}/assign` and updates `assigned_to` in the table.
+
+#### Out of Scope
+- Do not build user creation or role editing (covered in `FE-30`).
+
+#### Acceptance Criteria
+- [ ] Non-admin users never see the **"Assign"** button.
+- [ ] Searching a team member by name filters the dropdown and assigns the lead to their **My Leads** workspace.
+
+---
+
+### FE-38. Dedicated Hackathons Page (Location & Event Dates)
+- **Domain**: Frontend
+- **Assigned to**: Completed & Verified (PR #28)
+- **Files**: `frontend/src/pages/Hackathons/index.jsx`, `frontend/src/App.jsx`, `frontend/src/components/layout/Sidebar.jsx`
+- **Label**: `frontend`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `FE-03`, `FE-04`, `BE-61`
+
+#### What to build
+- Add `/hackathons` route in `App.jsx` and navigation link in `Sidebar.jsx`.
+- Display scraped hackathons in a filterable table/card view with **Title**, **Organizer**, **Location** (City / Online), **Event Date / Schedule**, **Registration Deadline**, and **Apply URL**.
+- Support filtering by location (Online vs. In-Person) and upcoming dates.
+
+#### Out of Scope
+- Do not build hackathon scraping logic (covered in `BE-30`, `BE-61`).
+
+#### Acceptance Criteria
+- [ ] `/hackathons` renders location, start/end dates, and registration deadline cleanly without `undefined` or `null`.
+- [ ] Location and upcoming-date filters update the displayed list accurately.
+
+---
+
+### FE-39. Dedicated HR Contacts Directory Page
+- **Domain**: Frontend
+- **Assigned to**: Completed & Verified (PR #28)
+- **Files**: `frontend/src/pages/HRContacts/index.jsx`, `frontend/src/api/contacts.js`, `frontend/src/App.jsx`, `frontend/src/components/layout/Sidebar.jsx`
+- **Label**: `frontend`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `FE-03`, `FE-04`, `BE-62`
+
+#### What to build
+- Add `/hr-contacts` route in `App.jsx` and navigation link in `Sidebar.jsx`.
+- Display verified HR/recruiter contacts accumulated from enrichment: **Name**, **Role/Title**, **Company**, **Verified Email** (with verification badge), **Phone Number**, **LinkedIn URL**, and **Last Verified Date**.
+- Support search by company/name/email and filter by verification status (`valid`, `risky`, `all`).
+
+#### Out of Scope
+- Do not build bulk email sending or standalone outreach campaigns.
+
+#### Acceptance Criteria
+- [ ] Search and verification status filters query `GET /api/v1/contacts` and paginate cleanly.
+- [ ] LinkedIn URLs open safely in a new tab (`target="_blank" rel="noreferrer"`).
+
+---
+
+### FE-40. Built-In Contact Enrichment Panel inside My Leads
+- **Domain**: Frontend
+- **Assigned to**: Completed & Verified (PR #28)
+- **Files**: `frontend/src/pages/MyLeads/index.jsx`, `frontend/src/pages/MyLeads/EnrichContactPanel.jsx`
+- **Label**: `frontend`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `FE-14` (PR #25), `FE-17`, `BE-39`
+
+#### What to build
+- Inside a claimed/assigned lead in **My Leads**, provide an inline **"Find HR Contact"** button/panel.
+- Allow choosing ContactOut or Snov.io, display estimated credit cost, and trigger `POST /leads/{id}/enrich` without leaving **My Leads**.
+- Display returned verified email, phone number, and LinkedIn profile directly on the lead card/drawer.
+
+#### Out of Scope
+- Do not modify the standalone `EnrichmentQueue` page (`FE-16`).
+
+#### Acceptance Criteria
+- [ ] Enriching a lead inside **My Leads** shows credit confirmation, calls `POST /leads/{id}/enrich`, and renders the returned contact details inline.
+
+---
+
+### FE-41. Admin API Keys & Scraper Army Management UI
+- **Domain**: Frontend
+- **Assigned to**: Completed & Verified (PR #28)
+- **Files**: `frontend/src/pages/Admin/Settings.jsx`, `frontend/src/pages/Admin/Sources.jsx`, `frontend/src/App.jsx`
+- **Label**: `frontend`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `FE-08`, `FE-31`, `BE-66`
+
+#### What to build
+- Strictly restricted to `admin` role (redirects non-admins).
+- **API Keys tab:** Masked display (`sk-...xxxx`) for ContactOut, Snov.io, Hunter/Verifier, and Gemini keys with update/rotate form.
+- **Scraper Army tab:** Toggle active/paused state for each scraper source, view concurrency/schedule settings, and trigger manual test runs.
+
+#### Out of Scope
+- Never display or log full unmasked API secrets in browser state or console.
+
+#### Acceptance Criteria
+- [ ] Non-admin roles are redirected away from `/admin/settings`.
+- [ ] Key updates call `PUT /api/v1/admin/settings/keys` and show masked confirmation.
+
+---
+
+### FE-42. HR Contacts CSV Export & Bulk Copy Emails
+- **Domain**: Frontend
+- **Assigned to**: TBD
+- **Files**: `frontend/src/pages/HRContacts/ExportContactsBar.jsx`
+- **Label**: `frontend`
+- **Size**: S (Small ~1 day)
+- **Needs**: `FE-39`
+
+#### What to build
+- Add an export toolbar in HR Contacts to export currently filtered contacts to a `.csv` file.
+- Add a **"Copy Verified Emails"** button that copies all verified email addresses in the current view to the clipboard with a toast confirmation.
+
+#### Out of Scope
+- Do not modify backend `/contacts` endpoints.
+
+#### Acceptance Criteria
+- [ ] Exported CSV includes Name, Role, Company, Email, Verification Status, Phone, and LinkedIn URL.
+- [ ] Bulk copy copies comma-separated verified emails only.
+
+---
+
+### FE-43. Near-Duplicate Lead Comparison Modal
+- **Domain**: Frontend
+- **Assigned to**: TBD
+- **Files**: `frontend/src/pages/LeadPipeline/DuplicateCompareModal.jsx`
+- **Label**: `frontend`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `FE-11`, `BE-18`
+
+#### What to build
+- Side-by-side comparison modal triggered from `LeadDetailDrawer` when `dedup_service.py` flags suspected near-duplicates.
+- Highlight differing fields (title, company, source, discovered date) and allow keeping or dismissing the duplicate flag.
+
+#### Out of Scope
+- Do not change backend deduplication thresholds.
+
+#### Acceptance Criteria
+- [ ] Side-by-side diff renders cleanly and closes on Escape or close button.
+
+---
+
+### FE-44. Scraper Live Execution Logs & History Drawer
+- **Domain**: Frontend
+- **Assigned to**: TBD
+- **Files**: `frontend/src/pages/Admin/ScraperLogsDrawer.jsx`
+- **Label**: `frontend`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `FE-29`, `FE-31`
+
+#### What to build
+- Slide-over log viewer per scraper source showing last run duration, records ingested, and error snapshots.
+
+#### Out of Scope
+- Do not implement real-time WebSocket streaming; polling or manual refresh is sufficient.
+
+#### Acceptance Criteria
+- [ ] Clicking **"View Logs"** on a scraper source opens the drawer with formatted run history and error details.
+
+---
+
+### FE-45. Global Quick-Search Command Palette (`Ctrl+K`)
+- **Domain**: Frontend
+- **Assigned to**: Completed & Verified (PR #28)
+- **Files**: `frontend/src/components/common/CommandPalette.jsx`
+- **Label**: `frontend`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `FE-03`
+
+#### What to build
+- Keyboard-driven modal (`Ctrl+K` / `Cmd+K`) to jump across Job Leads, My Leads, HR Contacts, and Hackathons.
+
+#### Out of Scope
+- Do not add backend full-text search endpoints.
+
+#### Acceptance Criteria
+- [ ] Pressing `Ctrl+K` opens the palette, arrow keys navigate results, and `Enter` navigates to the selected route.
+
+---
+
 # 2. Backend Remaining Tickets (`backend/`, `database/`, `automation/`, `infra/`)
 
 ---
 
 ### BE-15. Leads Repository in Raw Parameterised SQL
 - **Domain**: Backend Core
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `backend/app/repositories/leads_repo.py`
 - **Label**: `backend-core`
 - **Size**: M (Medium ~2-3 days)
@@ -541,14 +751,14 @@
 - No ORMs or string concatenation (`f"SELECT..."` is strictly forbidden).
 
 #### Acceptance Criteria
-- [ ] SQL queries use tuple parameters exclusively.
-- [ ] Query execution plan (`EXPLAIN`) is included in the PR description.
+- [x] SQL queries use tuple parameters exclusively.
+- [x] Query execution plan (`EXPLAIN`) is included in the PR description.
 
 ---
 
 ### BE-16. Leads Endpoints (`GET /leads` & `GET /leads/{id}`)
 - **Domain**: Backend Core
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `backend/app/api/v1/leads.py`
 - **Label**: `backend-core`
 - **Size**: M (Medium ~2-3 days)
@@ -560,14 +770,14 @@
 - Return structured response adhering to `contracts/openapi.yaml`.
 
 #### Acceptance Criteria
-- [ ] All query parameters from OpenAPI contract work as expected.
-- [ ] Non-existent ID returns 404 with standard error envelope.
+- [x] All query parameters from OpenAPI contract work as expected.
+- [x] Non-existent ID returns 404 with standard error envelope.
 
 ---
 
 ### BE-17. Claim and Assign Endpoint
 - **Domain**: Backend Core
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `backend/app/api/v1/leads.py`
 - **Label**: `backend-core`
 - **Size**: S (Small ~1 day)
@@ -580,14 +790,14 @@
 - Record action in `audit_logs`.
 
 #### Acceptance Criteria
-- [ ] Two simultaneous claim requests: one succeeds (200), the second receives 409 Conflict.
-- [ ] Researchers can only claim leads for themselves.
+- [x] Two simultaneous claim requests: one succeeds (200), the second receives 409 Conflict.
+- [x] Researchers can only claim leads for themselves.
 
 ---
 
 ### BE-18. Duplicate Detection Service
 - **Domain**: Backend Core
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `backend/app/services/dedup_service.py`
 - **Label**: `backend-core`
 - **Size**: M (Medium ~2-3 days)
@@ -603,13 +813,13 @@
 - Never merge opportunities automatically based on name similarity alone.
 
 #### Acceptance Criteria
-- [ ] Minimum 15 unit tests covering exact matches and near-misses that must NOT be merged.
+- [x] Minimum 15 unit tests covering exact matches and near-misses that must NOT be merged.
 
 ---
 
 ### BE-19. Audit Log Writer
 - **Domain**: Backend Core
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `backend/app/services/audit_service.py`
 - **Label**: `backend-core`
 - **Size**: S (Small ~1 day)
@@ -620,14 +830,14 @@
 - Mask emails, phone numbers, and auth tokens before persisting details JSONB.
 
 #### Acceptance Criteria
-- [ ] A rolled-back transaction creates no audit row.
-- [ ] Test verifies personal email inside `details` is redacted.
+- [x] A rolled-back transaction creates no audit row.
+- [x] Test verifies personal email inside `details` is redacted.
 
 ---
 
 ### BE-21. Scraper Base Class & Exception Wrapper
 - **Domain**: Backend Automation
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `automation/scrapers/base.py`
 - **Label**: `automation`
 - **Size**: M (Medium ~2-3 days)
@@ -640,14 +850,14 @@
 - Inject random delay between requests (1–3s).
 
 #### Acceptance Criteria
-- [ ] Test fixture simulates timeout, selector change, and 429 response to verify structured error handling.
-- [ ] HTTP 429 immediately stops further requests for that source.
+- [x] Test fixture simulates timeout, selector change, and 429 response to verify structured error handling.
+- [x] HTTP 429 immediately stops further requests for that source.
 
 ---
 
 ### BE-22. Approved Source Registry
 - **Domain**: Backend Automation
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `automation/scrapers/registry.py`
 - **Label**: `automation`
 - **Size**: S (Small ~1 day)
@@ -657,8 +867,8 @@
 - Dynamic loader fetching enabled sources from the `sources` table and mapping each to its scraper class.
 
 #### Acceptance Criteria
-- [ ] A disabled or unlisted source can never be executed.
-- [ ] Unrecognized source key throws a clean configuration error.
+- [x] A disabled or unlisted source can never be executed.
+- [x] Unrecognized source key throws a clean configuration error.
 
 ---
 
@@ -713,7 +923,7 @@
 | **BE-28** | WorkIndia | `automation/scrapers/sources/workindia.py` | M |
 | **BE-29** | Shine Freshers | `automation/scrapers/sources/shine.py` | M |
 | **BE-30** | Hackathons (Devpost/Unstop) | `automation/scrapers/sources/hackathons.py` | M |
-| **BE-31** | College TPO Public Directories | `automation/scrapers/sources/college_tpo.py` | M |
+| **BE-31** | ~~College TPO Public Directories~~ *(DEPRECATED / OUT OF SCOPE — Removed per management walkthrough)* | `automation/scrapers/sources/college_tpo.py` | M |
 | **BE-32** | Startup Portals (Workatastartup) | `automation/scrapers/sources/startups.py` | M |
 
 #### What to build for each scraper
@@ -996,7 +1206,7 @@
 
 ### BE-46. Pre-Send Validation Checks
 - **Domain**: Backend Core
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified (PR #26)
 - **Files**: `backend/app/services/dispatch_service.py`
 - **Label**: `backend-core`
 - **Size**: L (Large ~1 week)
@@ -1019,7 +1229,7 @@
 
 ### BE-47. Email Provider Integration
 - **Domain**: Backend Core
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified (PR #26)
 - **Files**: `backend/app/integrations/email_provider.py`
 - **Label**: `backend-core`
 - **Size**: M (Medium ~2-3 days)
@@ -1039,7 +1249,7 @@
 
 ### BE-48. Provider Callback Webhook
 - **Domain**: Backend Core
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified (PR #26)
 - **Files**: `backend/app/api/v1/callbacks.py`
 - **Label**: `backend-core`
 - **Size**: M (Medium ~2-3 days)
@@ -1059,7 +1269,7 @@
 
 ### BE-49. Suppression Service and Endpoints
 - **Domain**: Backend Core
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified (PR #26)
 - **Files**: `backend/app/api/v1/suppression.py`, `backend/app/services/suppression_service.py`
 - **Label**: `backend-core`
 - **Size**: M (Medium ~2-3 days)
@@ -1242,7 +1452,7 @@
 
 ### BE-60. Oracle VM Setup Guide & Caddy Config
 - **Domain**: Backend Automation
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified (PR #28)
 - **Files**: `infra/oracle-vm-setup.md`, `infra/caddy/Caddyfile`
 - **Label**: `infra`
 - **Size**: M (Medium ~2-3 days)
@@ -1256,13 +1466,665 @@
 
 ---
 
+### BE-61. Hackathon Location & Event Date Schema + API Support
+- **Domain**: Backend Core & Database
+- **Assigned to**: Completed & Verified (PR #28)
+- **Files**: `database/migrations/009_hackathon_fields.sql`, `backend/app/repositories/leads_repo.py`, `backend/app/api/v1/leads.py`
+- **Label**: `backend-core`, `database`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `BE-06`, `BE-15`, `BE-16`
+
+#### What to build
+- Add `event_location TEXT`, `event_start_date TIMESTAMPTZ`, `event_end_date TIMESTAMPTZ`, and `registration_deadline TIMESTAMPTZ` columns to `opportunities`.
+- Update `GET /leads` and `POST /webhooks/scraper-ingest` to accept, store, and return these fields for `opportunity_type = 'hackathon'`.
+
+#### Out of Scope
+- Do not build the frontend Hackathons UI (covered in `FE-38`).
+
+#### Acceptance Criteria
+- [ ] Migration `009_hackathon_fields.sql` applies cleanly via `run_migrations.py`.
+- [ ] `GET /leads?opportunity_type=hackathon` returns location and date fields.
+
+---
+
+### BE-62. HR Contacts Directory API (`GET /contacts`)
+- **Domain**: Backend Core
+- **Assigned to**: Completed & Verified (PR #28)
+- **Files**: `backend/app/api/v1/contacts.py`, `backend/app/repositories/contacts_repo.py`, `backend/app/main.py`
+- **Label**: `backend-core`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `BE-06`, `BE-39`
+
+#### What to build
+- Implement `GET /api/v1/contacts` with pagination (`page`, `page_size`), search (`search` by name/company/email), and filter (`verification_status`).
+- Return enriched contacts linked to organizations/opportunities with deduplication by email, protected by `get_current_user`.
+
+#### Out of Scope
+- Do not expose unauthenticated contact endpoints.
+
+#### Acceptance Criteria
+- [ ] `GET /api/v1/contacts` returns paginated, deduplicated HR contacts using parameterised raw SQL (`%s`).
+
+---
+
+### BE-63. Admin Team-Member Search & Lead Assignment Endpoint
+- **Domain**: Backend Core
+- **Assigned to**: Completed & Verified (PR #28)
+- **Files**: `backend/app/api/v1/leads.py`, `backend/app/api/v1/users.py`
+- **Label**: `backend-core`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `BE-14`, `BE-17`
+
+#### What to build
+- `GET /api/v1/users?search=<name>` returning active team members (`id`, `full_name`, `email`, `role`) for Admin assignment dropdowns.
+- `POST /api/v1/leads/{id}/assign` (restricted to `admin` role) accepting `{ "user_id": "<uuid>" }`, updating `assigned_to`, and writing an immutable audit log entry.
+
+#### Out of Scope
+- Do not modify self-claim logic in `POST /leads/{id}/claim`.
+
+#### Acceptance Criteria
+- [ ] Non-admin callers to `POST /leads/{id}/assign` receive `403 Forbidden`.
+- [ ] Assignment updates `assigned_to` and records an `audit_logs` entry.
+
+---
+
+### BE-64. Scraper: WorkIndia
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/workindia.py`, `automation/scrapers/registry.py`
+- **Label**: `automation`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` (`automation/scrapers/base.py`) and register `workindia` in `registry.py`.
+- Extract fresher/entry-level job listings (title, company, location, salary, experience, `source_url`) and normalize via `normalizer.py`.
+
+#### Out of Scope
+- Do not bypass CAPTCHAs or anti-bot walls.
+
+#### Acceptance Criteria
+- [ ] Scraper returns normalized records matching `contracts/openapi.yaml` ingest schema.
+
+---
+
+### BE-65. Scraper Army Scaling & Concurrent Worker Pool (50–60+ Sources)
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/runner.py`, `backend/app/core/config.py`
+- **Label**: `automation`
+- **Size**: L (Large ~1 week)
+- **Needs**: `BE-21`, `BE-34`
+
+#### What to build
+- Refactor `runner.py` to support configurable worker pool concurrency (`MAX_SCRAPER_CONCURRENCY`, supporting 50–60+ parallel sources) with per-domain rate limiting and circuit-breaker quarantine on repeated 403/429s.
+- Emit structured batch metrics (sources run, records ingested, failures) to `/webhooks/scraper-ingest`.
+
+#### Out of Scope
+- Do not implement individual site parsers here.
+
+#### Acceptance Criteria
+- [ ] Runner executes multiple sources concurrently within configured limits and quarantines failing domains cleanly.
+
+---
+
+### BE-66. Admin API Key Management & RBAC-Protected Settings Endpoint
+- **Domain**: Backend Core
+- **Assigned to**: TBD
+- **Files**: `backend/app/api/v1/admin_settings.py`, `backend/app/main.py`
+- **Label**: `backend-core`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `BE-14`, `BE-19`
+
+#### What to build
+- `GET /api/v1/admin/settings/keys` and `PUT /api/v1/admin/settings/keys` strictly restricted to `admin` role.
+- Return masked last-4 characters only (never raw secrets) and log key rotation events to `audit_logs`.
+
+#### Out of Scope
+- Do not expose keys to `researcher`, `campaign_manager`, or `developer` roles.
+
+#### Acceptance Criteria
+- [ ] Non-admin requests return `403 Forbidden`; responses never contain unmasked secret values.
+
+---
+
+### BE-67. Scraper: Wellfound
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/wellfound.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/wellfound_sample.html`, `automation/tests/test_wellfound_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` (`automation/scrapers/base.py`) to scrape public fresher/entry-level startup job & internship listings from Wellfound.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max` (via `normalizer.py`), `salary_text`, `location`, `source_url`, and `source_name="wellfound"`.
+- Register `wellfound` in `automation/scrapers/registry.py`.
+- Add an offline HTML fixture (`wellfound_sample.html`) and unit tests in `test_wellfound_scraper.py`.
+
+#### Out of Scope
+- Do not bypass login walls, CAPTCHAs, or anti-bot protections.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Normalizes experience, salary, and location via `normalizer.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_wellfound_scraper.py`.
+
+---
+
+### BE-68. Scraper: Cutshort
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/cutshort.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/cutshort_sample.html`, `automation/tests/test_cutshort_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public fresher/junior tech job listings from Cutshort.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location`, `source_url`, and `source_name="cutshort"`.
+- Register `cutshort` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_cutshort_scraper.py`.
+
+---
+
+### BE-69. Scraper: Hirist
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/hirist.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/hirist_sample.html`, `automation/tests/test_hirist_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public 0–2 yr tech job listings from Hirist.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location`, `source_url`, and `source_name="hirist"`.
+- Register `hirist` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_hirist_scraper.py`.
+
+---
+
+### BE-70. Scraper: Instahyre
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/instahyre.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/instahyre_sample.html`, `automation/tests/test_instahyre_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public fresher/entry-level job listings from Instahyre.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location`, `source_url`, and `source_name="instahyre"`.
+- Register `instahyre` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_instahyre_scraper.py`.
+
+---
+
+### BE-71. Scraper: Foundit
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/foundit.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/foundit_sample.html`, `automation/tests/test_foundit_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public fresher/0–2 yr job listings from Foundit (formerly Monster India).
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location`, `source_url`, and `source_name="foundit"`.
+- Register `foundit` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_foundit_scraper.py`.
+
+---
+
+### BE-72. Scraper: TimesJobs
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/timesjobs.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/timesjobs_sample.html`, `automation/tests/test_timesjobs_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public fresher/entry-level job listings from TimesJobs.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location`, `source_url`, and `source_name="timesjobs"`.
+- Register `timesjobs` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_timesjobs_scraper.py`.
+
+---
+
+### BE-73. Scraper: Freshersworld
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/freshersworld.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/freshersworld_sample.html`, `automation/tests/test_freshersworld_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public fresher jobs and internships from Freshersworld.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location`, `source_url`, and `source_name="freshersworld"`.
+- Register `freshersworld` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_freshersworld_scraper.py`.
+
+---
+
+### BE-74. Scraper: Indeed India Public Listings
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/indeed_in.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/indeed_in_sample.html`, `automation/tests/test_indeed_in_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to parse public fresher/entry-level job listings from Indeed India.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location`, `source_url`, and `source_name="indeed_in"`.
+- Register `indeed_in` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass Cloudflare, login walls, or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_indeed_in_scraper.py`.
+
+---
+
+### BE-75. Scraper: Glassdoor India Public Listings
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/glassdoor_in.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/glassdoor_in_sample.html`, `automation/tests/test_glassdoor_in_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to parse public fresher/entry-level job listings from Glassdoor India.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location`, `source_url`, and `source_name="glassdoor_in"`.
+- Register `glassdoor_in` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_glassdoor_in_scraper.py`.
+
+---
+
+### BE-76. Scraper: Unstop Jobs & Internships
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/unstop_jobs.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/unstop_jobs_sample.html`, `automation/tests/test_unstop_jobs_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public fresher jobs and internships from Unstop.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location`, `source_url`, and `source_name="unstop_jobs"`.
+- Register `unstop_jobs` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not scrape hackathons here (handled by `BE-30`).
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_unstop_jobs_scraper.py`.
+
+---
+
+### BE-77. Scraper: Devpost Hackathons
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/devpost.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/devpost_sample.html`, `automation/tests/test_devpost_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public hackathon listings from Devpost.
+- Extract `organization_name`, `title`, `description`, `event_location`, `event_start_date`, `event_end_date`, `registration_deadline`, `source_url`, `opportunity_type="hackathon"`, and `source_name="devpost"`.
+- Register `devpost` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_devpost_scraper.py`.
+
+---
+
+### BE-78. Scraper: HackerEarth Challenges
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/hackerearth.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/hackerearth_sample.html`, `automation/tests/test_hackerearth_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public hiring challenges and hackathons from HackerEarth.
+- Extract `organization_name`, `title`, `description`, `event_location`, `event_start_date`, `event_end_date`, `source_url`, and `source_name="hackerearth"`.
+- Register `hackerearth` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_hackerearth_scraper.py`.
+
+---
+
+### BE-79. Scraper: Remotive Remote Jobs
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/remotive.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/remotive_sample.html`, `automation/tests/test_remotive_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public remote junior/entry-level job listings from Remotive.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location="Remote"`, `source_url`, and `source_name="remotive"`.
+- Register `remotive` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass rate limits or anti-bot protections.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_remotive_scraper.py`.
+
+---
+
+### BE-80. Scraper: We Work Remotely
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/weworkremotely.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/weworkremotely_sample.html`, `automation/tests/test_weworkremotely_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public remote job listings from We Work Remotely.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location="Remote"`, `source_url`, and `source_name="weworkremotely"`.
+- Register `weworkremotely` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass rate limits or anti-bot protections.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_weworkremotely_scraper.py`.
+
+---
+
+### BE-81. Scraper: RemoteOK
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/remoteok.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/remoteok_sample.html`, `automation/tests/test_remoteok_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public remote junior/entry-level listings from RemoteOK.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location="Remote"`, `source_url`, and `source_name="remoteok"`.
+- Register `remoteok` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass rate limits or anti-bot protections.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_remoteok_scraper.py`.
+
+---
+
+### BE-82. Scraper: YC Work at a Startup
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/yc_jobs.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/yc_jobs_sample.html`, `automation/tests/test_yc_jobs_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public startup job & internship listings from YC Work at a Startup.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location`, `source_url`, and `source_name="yc_jobs"`.
+- Register `yc_jobs` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_yc_jobs_scraper.py`.
+
+---
+
+### BE-83. Scraper: Turing Public Jobs
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/turing.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/turing_sample.html`, `automation/tests/test_turing_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public remote developer job listings from Turing.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location="Remote"`, `source_url`, and `source_name="turing"`.
+- Register `turing` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_turing_scraper.py`.
+
+---
+
+### BE-84. Scraper: Cuvette Tech Internships
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/cuvette.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/cuvette_sample.html`, `automation/tests/test_cuvette_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public fresher tech jobs and internships from Cuvette.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location`, `source_url`, and `source_name="cuvette"`.
+- Register `cuvette` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_cuvette_scraper.py`.
+
+---
+
+### BE-85. Scraper: Prosple India
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/prosple.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/prosple_sample.html`, `automation/tests/test_prosple_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public graduate & internship opportunities from Prosple India.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location`, `source_url`, and `source_name="prosple"`.
+- Register `prosple` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_prosple_scraper.py`.
+
+---
+
+### BE-86. Scraper: Glassdoor Startups / Crunchbase Public Feed
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/startup_feed.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/startup_feed_sample.html`, `automation/tests/test_startup_feed_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public startup hiring feeds.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `salary_text`, `location`, `source_url`, and `source_name="startup_feed"`.
+- Register `startup_feed` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass paywalls, login walls, or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_startup_feed_scraper.py`.
+
+---
+
+### BE-87. Scraper: Devfolio Hackathons
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/devfolio.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/devfolio_sample.html`, `automation/tests/test_devfolio_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public hackathon listings from Devfolio.
+- Extract `organization_name`, `title`, `description`, `event_location`, `event_start_date`, `event_end_date`, `registration_deadline`, `source_url`, `opportunity_type="hackathon"`, and `source_name="devfolio"`.
+- Register `devfolio` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_devfolio_scraper.py`.
+
+---
+
+### BE-88. Scraper: MLH Hackathons
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/mlh.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/mlh_sample.html`, `automation/tests/test_mlh_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public hackathon listings from Major League Hacking (MLH).
+- Extract `organization_name`, `title`, `description`, `event_location`, `event_start_date`, `event_end_date`, `source_url`, `opportunity_type="hackathon"`, and `source_name="mlh"`.
+- Register `mlh` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not bypass login walls or CAPTCHAs.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_mlh_scraper.py`.
+
+---
+
+### BE-89. Scraper: Kaggle Competitions
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/kaggle_comp.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/kaggle_comp_sample.html`, `automation/tests/test_kaggle_comp_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to scrape public data science/ML competitions from Kaggle.
+- Extract `organization_name`, `title`, `description`, `event_location="Online"`, `event_end_date`, `source_url`, `opportunity_type="hackathon"`, and `source_name="kaggle_comp"`.
+- Register `kaggle_comp` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not download competition datasets or bypass login walls.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_kaggle_comp_scraper.py`.
+
+---
+
+### BE-90. Scraper: GitHub Jobs / Hiring Repos
+- **Domain**: Backend Automation
+- **Assigned to**: TBD
+- **Files**: `automation/scrapers/sources/github_hiring.py`, `automation/scrapers/registry.py`, `automation/tests/fixtures/github_hiring_sample.html`, `automation/tests/test_github_hiring_scraper.py`
+- **Label**: `automation`
+- **Size**: S (Small ~1 day)
+- **Needs**: `BE-21`, `BE-22`, `BE-23`
+
+#### What to build
+- Subclass `BaseScraper` to parse public GitHub hiring repositories / fresher job boards.
+- Extract `organization_name`, `title`, `description`, `experience_min`/`experience_max`, `location`, `source_url`, and `source_name="github_hiring"`.
+- Register `github_hiring` in `automation/scrapers/registry.py` and add offline HTML fixture + unit tests.
+
+#### Out of Scope
+- Do not scrape private repositories or exceed GitHub unauthenticated rate limits.
+
+#### Acceptance Criteria
+- [ ] Subclasses `BaseScraper` and registers cleanly in `automation/scrapers/registry.py`.
+- [ ] Offline fixture and unit tests pass under `pytest automation/tests/test_github_hiring_scraper.py`.
+
+---
+
 # 3. AI Team Remaining Tickets (`ai/`)
 
 ---
 
 ### AI-05. Experience Range Parser (Hard Cases)
 - **Domain**: AI
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `ai/extraction/experience_parser.py`
 - **Label**: `ai`
 - **Size**: M (Medium ~2-3 days)
@@ -1273,14 +2135,14 @@
 - Regex rules first; optional Gemini Flash fallback when rule confidence is below 0.6.
 
 #### Acceptance Criteria
-- [ ] 40 test phrases pass in rules-only mode.
-- [ ] AI fallback is disabled by default and tested with mock client.
+- [x] 40 test phrases pass in rules-only mode.
+- [x] AI fallback is disabled by default and tested with mock client.
 
 ---
 
 ### AI-06. Lead Category Classifier
 - **Domain**: AI
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `ai/extraction/category_classifier.py`
 - **Label**: `ai`
 - **Size**: S (Small ~1 day)
@@ -1290,7 +2152,7 @@
 - Classify opportunity into: `job`, `startup`, `internship`, `hackathon`, `college_tpo` with confidence score.
 
 #### Acceptance Criteria
-- [ ] Correctly classifies at least 90% of fixtures in `ai/fixtures/jobs/sample_jobs.json`.
+- [x] Correctly classifies at least 90% of fixtures in `ai/fixtures/jobs/sample_jobs.json`.
 
 ---
 
@@ -1316,7 +2178,7 @@
 
 ### AI-11. Tone Variants Prompts
 - **Domain**: AI
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `ai/prompts/tone_hr.md`, `ai/prompts/tone_tpo.md`, `ai/prompts/tone_founder.md`
 - **Label**: `ai`
 - **Size**: M (Medium ~2-3 days)
@@ -1330,8 +2192,8 @@
 - Include explicit "DO" and "DO NOT" examples for each.
 
 #### Acceptance Criteria
-- [ ] Sample outputs for each tone saved in `ai/evals/samples/`.
-- [ ] Each sample stays within 80 to 150 words.
+- [x] Sample outputs for each tone saved in `ai/evals/samples/`.
+- [x] Each sample stays within 80 to 150 words.
 
 ---
 
@@ -1360,7 +2222,7 @@
 
 ### AI-13. Outreach Safety & Compliance Checks
 - **Domain**: AI
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `ai/validators/safety_checks.py`
 - **Label**: `ai`
 - **Size**: M (Medium ~2-3 days)
@@ -1375,13 +2237,13 @@
   - Detect links or phone numbers not present in verified facts.
 
 #### Acceptance Criteria
-- [ ] Each rule has one passing and one failing test case.
+- [x] Each rule has one passing and one failing test case.
 
 ---
 
 ### AI-15. Draft Quality Evaluation Harness
 - **Domain**: AI
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `ai/evals/run_eval.py`, `ai/evals/cases/test_cases.json`
 - **Label**: `ai`
 - **Size**: M (Medium ~2-3 days)
@@ -1392,7 +2254,7 @@
 - Script outputs formatted summary table and exports results to `eval_results.csv`.
 
 #### Acceptance Criteria
-- [ ] Runs fully offline in mock mode and online with a live API key.
+- [x] Runs fully offline in mock mode and online with a live API key.
 
 ---
 
@@ -1473,7 +2335,7 @@
 
 ### AI-21. Prompt Catalog Documentation
 - **Domain**: AI
-- **Assigned to**: TBD
+- **Assigned to**: Completed & Verified
 - **Files**: `docs/ai-guide.md`
 - **Label**: `ai`, `docs`
 - **Size**: S (Small ~1 day)
@@ -1483,4 +2345,62 @@
 - Catalog documenting every prompt: Template name, active version, purpose, input variables, output schema, and safe modification procedures.
 
 #### Acceptance Criteria
-- [ ] Every file in `ai/prompts/` is documented.
+- [x] Every file in `ai/prompts/` is documented.
+
+---
+
+### AI-23. Hackathon Date & Location Extractor
+- **Domain**: AI
+- **Assigned to**: TBD
+- **Files**: `ai/extraction/hackathon_parser.py`, `ai/evals/test_hackathon_parser.py`
+- **Label**: `ai`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `AI-02`, `AI-05`
+
+#### What to build
+- Extract structured `event_location` (city or `"Online"`), `event_start_date`, `event_end_date`, and `registration_deadline` (ISO-8601) from raw scraped hackathon descriptions.
+- Use deterministic regex/dateutil rules first with Gemini Flash fallback for unstructured text, plus unit tests in `test_hackathon_parser.py`.
+
+#### Out of Scope
+- Do not scrape hackathon pages directly (handled by `BE-30`).
+
+#### Acceptance Criteria
+- [ ] Unit tests in `test_hackathon_parser.py` pass for online, in-person, and multi-day date formats.
+
+---
+
+### AI-24. Tech Stack & Role Skill Tag Extractor
+- **Domain**: AI
+- **Assigned to**: TBD
+- **Files**: `ai/extraction/skill_extractor.py`, `ai/evals/test_skill_extractor.py`
+- **Label**: `ai`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `AI-02`, `AI-05`
+
+#### What to build
+- Deterministic keyword + Gemini Flash fallback extractor that tags scraped job descriptions with normalized skills (e.g., `Python`, `React`, `FastAPI`, `ML`) for filtering.
+
+#### Out of Scope
+- Do not modify database schemas directly.
+
+#### Acceptance Criteria
+- [ ] Returns deduplicated, normalized skill tags with unit tests in `test_skill_extractor.py`.
+
+---
+
+### AI-25. HR Contact Seniority & Department Classifier
+- **Domain**: AI
+- **Assigned to**: TBD
+- **Files**: `ai/extraction/contact_classifier.py`, `ai/evals/test_contact_classifier.py`
+- **Label**: `ai`
+- **Size**: M (Medium ~2-3 days)
+- **Needs**: `AI-02`, `AI-06`
+
+#### What to build
+- Classify enriched contact titles into `Recruiter/HR`, `Engineering Manager`, `Founder/Exec`, or `Other` with a confidence score.
+
+#### Out of Scope
+- Do not call external enrichment APIs.
+
+#### Acceptance Criteria
+- [ ] Unit tests in `test_contact_classifier.py` verify all 4 categories and confidence bounds (`0.0`–`1.0`).

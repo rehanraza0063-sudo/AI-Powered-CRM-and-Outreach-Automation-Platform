@@ -4,11 +4,12 @@ import { Badge } from '../../components/ui/Badge'
 import { ScoreBadge } from '../../components/score/ScoreBadge'
 import { Spinner, EmptyState, ErrorBanner } from '../../components/feedback/Spinner'
 import {
-  listLeads,
-  DEFAULT_PAGE_SIZE,
-  DEFAULT_SORT_BY,
-  DEFAULT_SORT_ORDER,
-  MAX_PAGE_SIZE,
+ listLeads,
+ claimLead,
+ DEFAULT_PAGE_SIZE,
+ DEFAULT_SORT_BY,
+ DEFAULT_SORT_ORDER,
+ MAX_PAGE_SIZE,
 } from '../../api/leads'
 
 /**
@@ -38,6 +39,8 @@ const COLUMNS = [
   { key: 'status', label: 'Contact Status' },
   { key: 'assigned_to', label: 'Assigned To' },
   { key: 'discovered_at', label: 'Discovered' },
+  { key: 'apply', label: 'Apply' },
+  { key: 'claim', label: 'Claim' },
 ]
 
 const STATUS_VARIANTS = {
@@ -238,11 +241,32 @@ export function LeadTable({
     setPage(1)
   }
 
-  function handleRowKeyDown(e, leadId) {
+  async function handleClaim(leadId) {
+    
+  try {
+    await claimLead(leadId)
+
+    setData((prev) => ({
+      ...prev,
+      items: prev.items.map((lead) =>
+        lead.id === leadId
+          ? {
+              ...lead,
+              assigned_to: currentUserId || 'current-user',
+            }
+          : lead
+      ),
+    }))
+  } catch (error) {
+    console.error(error)
+  }
+}
+
+  function handleRowKeyDown(e, leadId, lead) {
     if (e.target !== e.currentTarget) return
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
-      onSelect?.(leadId)
+      onSelect?.(leadId, lead)
     }
   }
 
@@ -319,8 +343,8 @@ export function LeadTable({
                     className="lt-row"
                     tabIndex={0}
                     data-selected={selectedId === lead.id}
-                    onClick={() => onSelect?.(lead.id)}
-                    onKeyDown={(e) => handleRowKeyDown(e, lead.id)}
+                    onClick={() => onSelect?.(lead.id, lead)}
+                    onKeyDown={(e) => handleRowKeyDown(e, lead.id, lead)}
                   >
                     <td className="lt-td" style={{ fontWeight: 600 }}>
                       {lead.organization_name}
@@ -365,6 +389,51 @@ export function LeadTable({
                     >
                       {formatDate(lead.discovered_at)}
                     </td>
+
+
+                    <td className="lt-td lt-nowrap">
+  {lead.source_url ? (
+    <a
+      href={lead.source_url}
+      target="_blank"
+      rel="noreferrer"
+      onClick={(e) => e.stopPropagation()}
+      style={{
+        color: '#2563eb',
+        fontWeight: 600,
+        textDecoration: 'none',
+      }}
+    >
+      Apply ↗
+    </a>
+  ) : (
+    '—'
+  )}
+</td>
+
+<td className="lt-td lt-nowrap">
+  {lead.assigned_to ? (
+    <Badge variant="success">Claimed</Badge>
+  ) : (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation()
+        handleClaim(lead.id)
+      }}
+      style={{
+        padding: '6px 12px',
+        border: '1px solid #2563eb',
+        borderRadius: '6px',
+        background: '#2563eb',
+        color: '#fff',
+        cursor: 'pointer',
+      }}
+    >
+      Claim
+    </button>
+  )}
+</td>
                   </tr>
                 )
               })}

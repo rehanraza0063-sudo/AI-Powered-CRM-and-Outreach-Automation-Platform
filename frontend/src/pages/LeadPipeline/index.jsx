@@ -1,36 +1,43 @@
+
 import React, { useState, useMemo } from 'react'
 import { LeadTable } from './LeadTable'
+import { LeadKanban } from './LeadKanban'
 import { LeadFilters } from './LeadFilters'
 import {
   createDefaultFilters,
   readFiltersFromUrl,
 } from '../../store/filters'
 import { Button } from '../../components/ui/Button'
+import LeadDetailDrawer from './LeadDetailDrawer'
 import { MOCK_LEADS } from '../../mocks/sampleLeads'
 
-/**
- * Lead Pipeline page.
- * FE-09: table now fetches/pages/sorts itself via the server-side API.
- * FE-10: filters and search controls with URL parameter synchronization.
- * FE-11: preview panel is a placeholder and will be replaced by the drawer.
- */
 export default function LeadPipelinePage({ currentUser }) {
   const [filters, setFilters] = useState(() => readFiltersFromUrl())
-  const [selectedLeadId, setSelectedLeadId] = useState(null)
+  const [selectedLead, setSelectedLead] = useState(null)
   const [refreshKey, setRefreshKey] = useState(0)
+  const [view, setView] = useState('table')
 
   const tableFilters = useMemo(() => {
     return {
+      ...filters,
+
+      
       search: filters.search || '',
       score_band: filters.scoreBand === 'all' ? '' : filters.scoreBand,
       status: filters.status === 'all' ? '' : filters.status,
       assigned_to: filters.assignedTo === 'all' ? '' : filters.assignedTo,
-      source: filters.sources?.length === 1 ? filters.sources[0] : (filters.sources?.length > 1 ? filters.sources.join(',') : ''),
+      source: filters.sources?.length === 1
+        ? filters.sources[0]
+        : (filters.sources?.length > 1 ? filters.sources.join(',') : ''),
       experience_min: filters.experienceMin,
       experience_max: filters.experienceMax,
-      ...filters,
+      
     }
   }, [filters])
+
+  const handleLeadSelect = (leadId, leadObj) => {
+    setSelectedLead(leadObj || leadId)
+  }
 
   return (
     <div
@@ -53,61 +60,102 @@ export default function LeadPipelinePage({ currentUser }) {
         }}
       >
         <div>
-          <h1 style={{ fontSize: '22px', fontWeight: 700 }}>Lead Pipeline & Discovery</h1>
+          <h1 style={{ fontSize: '22px', fontWeight: 700 }}>
+            Lead Pipeline & Discovery
+          </h1>
           <p style={{ fontSize: '13px', color: 'var(--color-text-muted)' }}>
             Daily scraped 0-2 yr fresher opportunities across verified platforms.
           </p>
         </div>
-        <Button variant="secondary" onClick={() => setRefreshKey((k) => k + 1)}>
-          ↻ Refresh
-        </Button>
+
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <div
+            role="group"
+            aria-label="Lead view selection"
+            style={{
+              display: 'flex',
+              border: '1px solid var(--color-border)',
+              borderRadius: 'var(--radius-md)',
+              padding: '3px',
+              gap: '3px',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setView('table')}
+              aria-pressed={view === 'table'}
+              style={{
+                padding: '7px 12px',
+                border: 'none',
+                borderRadius: 'var(--radius-sm)',
+                cursor: 'pointer',
+                fontWeight: 600,
+                background: view === 'table'
+                  ? 'var(--color-primary)'
+                  : 'transparent',
+                color: view === 'table' ? '#fff' : 'var(--color-text-main)',
+              }}
+            >
+              Table
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setView('kanban')}
+              aria-pressed={view === 'kanban'}
+              style={{
+                padding: '7px 12px',
+                border: 'none',
+                borderRadius: 'var(--radius-sm)',
+                cursor: 'pointer',
+                fontWeight: 600,
+                background: view === 'kanban'
+                  ? 'var(--color-primary)'
+                  : 'transparent',
+                color: view === 'kanban' ? '#fff' : 'var(--color-text-main)',
+              }}
+            >
+              Kanban
+            </button>
+          </div>
+
+          <Button variant="secondary" onClick={() => setRefreshKey((k) => k + 1)}>
+            Refresh
+          </Button>
+        </div>
       </div>
 
-      {/* Filter Bar (FE-10) */}
       <LeadFilters
         leads={MOCK_LEADS}
         filters={filters}
         onFiltersChange={setFilters}
         onClear={() => {
-          const defaults = createDefaultFilters()
-          setFilters(defaults)
+          setFilters(createDefaultFilters())
         }}
       />
 
-      <LeadTable
-        filters={tableFilters}
-        currentUserId={currentUser?.id}
-        selectedId={selectedLeadId}
-        refreshKey={refreshKey}
-        onSelect={(leadId) => setSelectedLeadId(leadId)}
-      />
-
-      {/* Placeholder until the FE-11 Lead Detail Drawer exists */}
-      {selectedLeadId && (
-        <div
-          style={{
-            backgroundColor: 'var(--color-bg-surface)',
-            padding: '20px',
-            borderRadius: 'var(--radius-md)',
-            border: '1px solid var(--color-border)',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <div style={{ fontSize: '14px' }}>
-            Lead selected: <code>{selectedLeadId}</code> — detail drawer arrives in FE-11.
-          </div>
-          <button
-            onClick={() => setSelectedLeadId(null)}
-            aria-label="Close preview"
-            style={{ background: 'none', border: 'none', cursor: 'pointer' }}
-          >
-            ✕
-          </button>
-        </div>
+      {view === 'table' ? (
+        <LeadTable
+          filters={tableFilters}
+          currentUserId={currentUser?.id}
+          selectedId={typeof selectedLead === 'object' ? selectedLead?.id : selectedLead}
+          refreshKey={refreshKey}
+          onSelect={handleLeadSelect}
+        />
+      ) : (
+        <LeadKanban
+          filters={tableFilters}
+          selectedId={typeof selectedLead === 'object' ? selectedLead?.id : selectedLead}
+          refreshKey={refreshKey}
+          onSelect={handleLeadSelect}
+        />
       )}
+
+      <LeadDetailDrawer
+        lead={selectedLead}
+        isOpen={!!selectedLead}
+        onClose={() => setSelectedLead(null)}
+      />
     </div>
   )
 }
-
