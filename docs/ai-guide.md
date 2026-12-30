@@ -321,3 +321,18 @@ summary = client.usage_summary()
 ```
 
 Tests: `GEMINI_MOCK_MODE=true pytest -v ai/evals/test_usage.py` (17 passed, as reported for this task).
+
+---
+
+## 10. AI Configuration Hardening (AI-01)
+
+`ai/config.py` reads the Gemini settings from environment variables (`GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_TIMEOUT_SECONDS`, `GEMINI_MOCK_MODE`). A review of the AI-01 skeleton found and fixed these problems:
+
+- **Crash on a bad timeout:** `GEMINI_TIMEOUT_SECONDS=` (blank), `30s` or `3.5` raised `ValueError`, and `0` or `-5` were accepted. Now a bad value logs a warning and uses 30.
+- **Typo switched on live mode:** `GEMINI_MOCK_MODE=flase`, `on`, ` true` (with a space) or a blank value all gave `mock_mode=False`, which means paid live API calls. Now `true/1/yes/y/on` and `false/0/no/n/off` are accepted (spaces and case ignored), and anything else keeps mock mode on with a warning.
+- **API key in logs:** `repr(get_ai_config())` printed the key. The field is now hidden from `repr()`.
+- **Blank values:** a blank `GEMINI_MODEL` or `GEMINI_API_KEY` is treated as not set.
+- **README:** `ai/README.md` now documents `config.py`, `usage.py`, the settings table and how to run the tests.
+
+Tests: `GEMINI_MOCK_MODE=true pytest -v ai/evals/test_config.py` (40 passed).
+
